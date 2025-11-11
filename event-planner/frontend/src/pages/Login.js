@@ -22,13 +22,18 @@ export default function Login(){
   }
 
   return (
-    <div style={{padding:20}}>
-      <h3>Login</h3>
-      <form onSubmit={submit}>
-        <div><input placeholder="username" value={username} onChange={e=>setUsername(e.target.value)} /></div>
-        <div><input placeholder="password" type="password" value={password} onChange={e=>setPassword(e.target.value)} /></div>
-        <button type="submit">Login</button>
-      </form>
+    <div style={{display:'flex',justifyContent:'center'}}>
+      <div className="form-card">
+        <h3>Login</h3>
+        <form onSubmit={submit}>
+          <div className="form-row"><input placeholder="username" value={username} onChange={e=>setUsername(e.target.value)} /></div>
+          <div className="form-row"><input placeholder="password" type="password" value={password} onChange={e=>setPassword(e.target.value)} /></div>
+          <div style={{display:'flex',gap:10}}>
+            <button className="btn" type="submit">Login</button>
+            <button type="button" className="btn secondary" onClick={()=>{setUsername('');setPassword('')}}>Clear</button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

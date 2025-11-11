@@ -8,15 +8,33 @@ import Cart from './pages/Cart';
 function App() {
   return (
     <BrowserRouter>
-      <nav style={{padding:10}}>
-        <Link to="/">Home</Link> | <Link to="/cart">Cart</Link> | <Link to="/login">Login</Link>
-      </nav>
-      <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/login" element={<Login/>} />
-        <Route path="/register" element={<Register/>} />
-        <Route path="/cart" element={<Cart/>} />
-      </Routes>
+      <header className="site-header">
+        <div className="container header-inner">
+          <div className="brand">
+            <Link to="/" className="logo">EventPlanner</Link>
+            <span className="tagline">Discover experiences near you</span>
+          </div>
+          <nav className="main-nav">
+            <Link to="/">Home</Link>
+            <Link to="/cart">Cart</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/register" className="signup">Sign up</Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container app-content">
+        <Routes>
+          <Route path="/" element={<Home/>} />
+          <Route path="/login" element={<Login/>} />
+          <Route path="/register" element={<Register/>} />
+          <Route path="/cart" element={<Cart/>} />
+        </Routes>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">© {new Date().getFullYear()} EventPlanner — Built with ❤️</div>
+      </footer>
     </BrowserRouter>
   );
 }
